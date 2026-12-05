@@ -5,6 +5,10 @@ const Button = ({ text, onClick }) => {
   return <button onClick={onClick}>{text}</button>
 }
 
+const StatisticLine = ({ text, value }) => {
+  return <div>{text} {value}</div>
+}
+
 const Statistics = ({ good, neutral, bad }) => {
   // console.log(good)
   // console.log(bad)
@@ -12,18 +16,15 @@ const Statistics = ({ good, neutral, bad }) => {
   if (good + bad + neutral == 0) {
     return <p>No feedback given</p>
   }
+  const average = good + neutral + bad === 0 ? 0 : (good - bad) / (good + neutral + bad)
+  const positive = good + neutral + bad === 0 ? 0 : (good / (good + neutral + bad)) * 100
   return <>
-    good {good}
-    <br></br>
-    neutral {neutral}
-    <br></br>
-    bad {bad}
-    <br></br>
-    all {good + neutral + bad}
-    <br></br>
-    average {good + neutral + bad === 0 ? 0 : (good - bad) / (good + neutral + bad)}
-    <br></br>
-    positive {good + neutral + bad === 0 ? 0 : (good / (good + neutral + bad)) * 100}%
+    <StatisticLine text="good" value={good} />
+    <StatisticLine text="neutral" value={neutral} />
+    <StatisticLine text="bad" value={bad} />
+    <StatisticLine text="all" value={good + neutral + bad} />
+    <StatisticLine text="average" value={average} />
+    <StatisticLine text="positive" value={positive + "%"} />
   </>
 }
 
@@ -35,7 +36,7 @@ const App = () => {
 
   const handleClick = (category) => {
     const func = () => {
-      console.log(category)
+      // console.log(category)
       if (category == "good") setGood(good + 1)
       else if (category == "neutral") setNeutral(neutral + 1)
       else if (category == "bad") setBad(bad + 1)
