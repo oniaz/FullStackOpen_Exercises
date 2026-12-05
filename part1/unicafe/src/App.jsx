@@ -29,9 +29,17 @@ const App = () => {
       <Button text="bad" onClick={handleClick("bad")}></Button>
 
       <h1>statistics</h1>
-      good {good}<br></br>
-      neutral {neutral}<br></br>
+      good {good}
+      <br></br>
+      neutral {neutral}
+      <br></br>
       bad {bad}
+      <br></br>
+      all {good + neutral + bad}
+      <br></br>
+      average {good + neutral + bad === 0 ? 0 : (good - bad) / (good + neutral + bad)}
+      <br></br>
+      positive {good + neutral + bad === 0 ? 0 : (good / (good + neutral + bad)) * 100}%
     </div>
   )
 }
