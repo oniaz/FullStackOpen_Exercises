@@ -13,10 +13,17 @@ const App = () => {
   ]
    
   const [selected, setSelected] = useState(0)
+  const handleClick = () => {
+    const randomIdx = Math.floor(Math.random() * anecdotes.length)
+    // console.log(randomIdx)
+    setSelected(randomIdx);
+  } 
 
   return (
     <div>
       {anecdotes[selected]}
+      <br></br>
+      <button onClick={handleClick}>next anecdote</button>
     </div>
   )
 }
