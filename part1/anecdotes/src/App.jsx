@@ -31,12 +31,16 @@ const App = () => {
 
   return (
     <div>
+      <h1>Anecdote of the day</h1>
+
       {anecdotes[selected]}
       <br></br>
       has {votes[selected]} votes
       <br></br>
       <button onClick={handleVote}>vote</button>
       <button onClick={handleViewNextAnecdote}>next anecdote</button>
+      <h1>Anecdote with most votes</h1>
+      {anecdotes[votes.indexOf(Math.max(...votes))]}
     </div>
   )
 }
