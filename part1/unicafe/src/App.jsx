@@ -9,7 +9,9 @@ const Statistics = ({ good, neutral, bad }) => {
   // console.log(good)
   // console.log(bad)
   // console.log(neutral)
-
+  if (good + bad + neutral == 0) {
+    return <p>No feedback given</p>
+  }
   return <>
     good {good}
     <br></br>
