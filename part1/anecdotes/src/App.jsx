@@ -11,19 +11,32 @@ const App = () => {
     'Programming without an extremely heavy use of console.log is same as if a doctor would refuse to use x-rays or blood tests when diagnosing patients.',
     'The only way to go fast, is to go well.'
   ]
-   
+
   const [selected, setSelected] = useState(0)
-  const handleClick = () => {
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
+
+  // console.log(selected)
+  // console.log(votes)
+  const handleViewNextAnecdote = () => {
     const randomIdx = Math.floor(Math.random() * anecdotes.length)
     // console.log(randomIdx)
     setSelected(randomIdx);
-  } 
+  }
+
+  const handleVote = () => {
+    const votesCopy = [...votes]
+    votesCopy[selected] = votesCopy[selected] + 1
+    setVotes(votesCopy)
+  }
 
   return (
     <div>
       {anecdotes[selected]}
       <br></br>
-      <button onClick={handleClick}>next anecdote</button>
+      has {votes[selected]} votes
+      <br></br>
+      <button onClick={handleVote}>vote</button>
+      <button onClick={handleViewNextAnecdote}>next anecdote</button>
     </div>
   )
 }
