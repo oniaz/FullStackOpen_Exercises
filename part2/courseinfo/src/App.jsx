@@ -12,17 +12,15 @@ const Part = (props) => (
   </p>
 )
 
-// const Total = (props) => <p>Number of exercises {props.total}</p>
+const Total = (props) => <p>Number of exercises {props.total}</p>
 
 const Course = ({ course }) => {
+  const total = course.parts.reduce((sum, part) => sum + part.id, 0)
+
   return <>
     <Header course={course.name}></Header>
     <Content parts={course.parts}></Content>
-    {/* <Total total={
-      course.parts[0].exercises +
-      course.parts[1].exercises +
-      course.parts[2].exercises
-    }></Total> */}
+    <Total total={total}></Total>
   </>
 }
 
