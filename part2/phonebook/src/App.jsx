@@ -1,5 +1,27 @@
 import { useState } from 'react'
 
+const Filter = ({ searchTerm, handleSearch }) => {
+  return <div>filter shown with <input value={searchTerm} onChange={handleSearch} /></div>
+}
+
+const PersonForm = (
+  { addNewPerson, newName, handleNewName, newNumber, handleNewNumber }) => {
+  return <form onSubmit={addNewPerson}>
+    <div>name: <input value={newName} onChange={handleNewName} /></div>
+    <div>number: <input value={newNumber} onChange={handleNewNumber} /></div>
+    <div>
+      <button type="submit">add</button>
+    </div>
+    <div>debug: {newName} {newNumber}</div>
+  </form>
+}
+
+const Persons = ({ personsToShow }) => {
+  return <ul>
+    {personsToShow.map((person) => <NameCard name={person.name} number={person.number} key={person.id}></NameCard>)}
+  </ul>
+}
+
 const NameCard = ({ name, number }) => {
   return <li>{name} {number}</li>
 }
@@ -49,21 +71,19 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <div>filter shown with <input value={searchTerm} onChange={handleSearch} /></div>
-      <h2>add new</h2>
-      <form onSubmit={addNewPerson}>
-        <div>name: <input value={newName} onChange={handleNewName} /></div>
-        <div>number: <input value={newNumber} onChange={handleNewNumber} /></div>
-        <div>
-          <button type="submit">add</button>
-        </div>
-        <div>debug: {newName} {newNumber}</div>
-      </form>
-      <h2>Numbers</h2>
-      <ul>
-        {personsToShow.map((person) => <NameCard name={person.name} number={person.number} key={person.id}></NameCard>)}
-      </ul>
-    </div>
+      <Filter searchTerm={searchTerm} handleSearch={handleSearch}></Filter>
+      <h3>add new</h3>
+      <PersonForm
+        addNewPerson={addNewPerson}
+        newName={newName}
+        handleNewName={handleNewName}
+        newNumber={newNumber}
+        handleNewNumber={handleNewNumber}
+      >
+      </PersonForm>
+      <h3>Numbers</h3>
+      <Persons personsToShow={personsToShow}></Persons>
+    </div >
   )
 }
 
