@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
-const NameCard = ({name}) => {
-  return <p>{name}</p>
+const NameCard = ({ name }) => {
+  return <li>{name}</li>
 }
 
 const App = () => {
@@ -17,6 +17,12 @@ const App = () => {
 
   const addNewPerson = (event) => {
     event.preventDefault()
+    if (persons.some(person => person.name === newName)) {
+      // console.log("found")
+      alert(`${newName} is already added to phonebook`)
+      return
+    }
+    // console.log("not found");
     const personObject = { name: newName, }
     setPersons(persons.concat(personObject))
     setNewName('')
@@ -35,7 +41,9 @@ const App = () => {
         <div>debug: {newName}</div>
       </form>
       <h2>Numbers</h2>
-      {persons.map((person) => <NameCard name={person.name} key = {person.name}></NameCard>)}
+      <ul>
+      {persons.map((person) => <NameCard name={person.name} key={person.name}></NameCard>)}
+      </ul>
     </div>
   )
 }
