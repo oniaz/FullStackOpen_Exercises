@@ -1,72 +1,102 @@
-import { useState } from 'react'
+import { useState } from "react";
 
 const Filter = ({ searchTerm, handleSearch }) => {
-  return <div>filter shown with <input value={searchTerm} onChange={handleSearch} /></div>
-}
-
-const PersonForm = (
-  { addNewPerson, newName, handleNewName, newNumber, handleNewNumber }) => {
-  return <form onSubmit={addNewPerson}>
-    <div>name: <input value={newName} onChange={handleNewName} /></div>
-    <div>number: <input value={newNumber} onChange={handleNewNumber} /></div>
+  return (
     <div>
-      <button type="submit">add</button>
+      filter shown with <input value={searchTerm} onChange={handleSearch} />
     </div>
-    <div>debug: {newName} {newNumber}</div>
-  </form>
-}
+  );
+};
+
+const PersonForm = ({
+  addNewPerson,
+  newName,
+  handleNewName,
+  newNumber,
+  handleNewNumber,
+}) => {
+  return (
+    <form onSubmit={addNewPerson}>
+      <div>
+        name: <input value={newName} onChange={handleNewName} />
+      </div>
+      <div>
+        number: <input value={newNumber} onChange={handleNewNumber} />
+      </div>
+      <div>
+        <button type="submit">add</button>
+      </div>
+    </form>
+  );
+};
 
 const Persons = ({ personsToShow }) => {
-  return <ul>
-    {personsToShow.map((person) => <NameCard name={person.name} number={person.number} key={person.id}></NameCard>)}
-  </ul>
-}
+  return (
+    <ul>
+      {personsToShow.map((person) => (
+        <NameCard
+          name={person.name}
+          number={person.number}
+          key={person.id}
+        ></NameCard>
+      ))}
+    </ul>
+  );
+};
 
 const NameCard = ({ name, number }) => {
-  return <li>{name} {number}</li>
-}
+  return (
+    <li>
+      {name} {number}
+    </li>
+  );
+};
 
 const App = () => {
   const [persons, setPersons] = useState([
-    { name: 'Arto Hellas', number: '040-123456', id: 1 },
-    { name: 'Ada Lovelace', number: '39-44-5323523', id: 2 },
-    { name: 'Dan Abramov', number: '12-43-234345', id: 3 },
-    { name: 'Mary Poppendieck', number: '39-23-6423122', id: 4 }
-  ])
-  const [newName, setNewName] = useState('')
-  const [newNumber, setNewNumber] = useState('')
-  const [searchTerm, setSearchTerm] = useState('')
+    { name: "Arto Hellas", number: "040-123456", id: 1 },
+    { name: "Ada Lovelace", number: "39-44-5323523", id: 2 },
+    { name: "Dan Abramov", number: "12-43-234345", id: 3 },
+    { name: "Mary Poppendieck", number: "39-23-6423122", id: 4 },
+  ]);
+  const [newName, setNewName] = useState("");
+  const [newNumber, setNewNumber] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
 
-  const personsToShow = persons.filter(person =>
-    person.name.toLowerCase().includes(searchTerm.trim().toLowerCase())
-  )
+  const personsToShow = persons.filter((person) =>
+    person.name.toLowerCase().includes(searchTerm.trim().toLowerCase()),
+  );
 
   const handleNewName = (event) => {
-    console.log(event.target.value)
-    setNewName(event.target.value)
-  }
+    // console.log(event.target.value);
+    setNewName(event.target.value);
+  };
 
   const handleNewNumber = (event) => {
-    console.log(event.target.value)
-    setNewNumber(event.target.value)
-  }
+    // console.log(event.target.value);
+    setNewNumber(event.target.value);
+  };
 
   const handleSearch = (event) => {
-    console.log(`Searching for ${event.target.value}`)
-    setSearchTerm(event.target.value)
-  }
+    // console.log(`Searching for ${event.target.value}`);
+    setSearchTerm(event.target.value);
+  };
 
   const addNewPerson = (event) => {
-    event.preventDefault()
-    if (persons.some(person => person.name === newName)) {
-      alert(`${newName} is already added to phonebook`)
-      return
+    event.preventDefault();
+    if (persons.some((person) => person.name === newName)) {
+      alert(`${newName} is already added to phonebook`);
+      return;
     }
-    const personObject = { name: newName, number: newNumber, id: String(persons.length + 1) }
-    setPersons(persons.concat(personObject))
-    setNewName('')
-    setNewNumber('')
-  }
+    const personObject = {
+      name: newName,
+      number: newNumber,
+      id: String(persons.length + 1),
+    };
+    setPersons(persons.concat(personObject));
+    setNewName("");
+    setNewNumber("");
+  };
 
   return (
     <div>
@@ -79,12 +109,11 @@ const App = () => {
         handleNewName={handleNewName}
         newNumber={newNumber}
         handleNewNumber={handleNewNumber}
-      >
-      </PersonForm>
+      ></PersonForm>
       <h3>Numbers</h3>
       <Persons personsToShow={personsToShow}></Persons>
-    </div >
-  )
-}
+    </div>
+  );
+};
 
-export default App
+export default App;
