@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import personsService from "./services/persons"
 
 const Filter = ({ searchTerm, handleSearch }) => {
   return (
@@ -65,9 +65,8 @@ const App = () => {
   const [searchTerm, setSearchTerm] = useState("");
 
   const fetchPersons = () => {
-    axios.get("http://localhost:3001/persons").then((res) => {
-      setPersons(res.data);
-    });
+    personsService.getAll()
+      .then(initialPersons => setPersons(initialPersons))
   };
 
   useEffect(fetchPersons, []);
@@ -102,9 +101,10 @@ const App = () => {
       number: newNumber,
       // id: String(persons.length + 1),
     };
-    axios.post("http://localhost:3001/persons", personObject)
-      .then(res => {
-        setPersons(persons.concat(res.data));
+
+    personsService.create(personObject)
+      .then((newPerson) => {
+        setPersons(persons.concat(newPerson));
         setNewName("");
         setNewNumber("");
       })
