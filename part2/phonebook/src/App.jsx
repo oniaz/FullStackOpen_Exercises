@@ -100,11 +100,14 @@ const App = () => {
     const personObject = {
       name: newName,
       number: newNumber,
-      id: String(persons.length + 1),
+      // id: String(persons.length + 1),
     };
-    setPersons(persons.concat(personObject));
-    setNewName("");
-    setNewNumber("");
+    axios.post("http://localhost:3001/persons", personObject)
+      .then(res => {
+        setPersons(persons.concat(res.data));
+        setNewName("");
+        setNewNumber("");
+      })
   };
 
   return (
