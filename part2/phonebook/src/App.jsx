@@ -96,10 +96,19 @@ const App = () => {
 
   const addNewPerson = (event) => {
     event.preventDefault();
-    if (persons.some((person) => person.name === newName)) {
-      alert(`${newName} is already added to phonebook`);
+    const existingPerson = persons.find(person => person.name === newName)
+    if (existingPerson) {
+      const updatedPerson = { ...existingPerson, number: newNumber }
+      // alert(`${newName} is already added to phonebook`);
+      personsService.update(existingPerson.id, updatedPerson)
+        .then(updatedData => {
+          setPersons(persons.map(person =>
+            person.id === updatedData.id ? updatedData : person
+          ))
+        })
       return;
     }
+
     const personObject = {
       name: newName,
       number: newNumber,

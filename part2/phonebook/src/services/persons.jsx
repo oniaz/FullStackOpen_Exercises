@@ -14,4 +14,8 @@ const remove = (id) => {
     const request = axios.delete(`${baseUrl}/${id}`);
     return request.then(res => res.data)
 }
-export default { getAll, create, remove }
+const update = (id, updatedPerson) => {
+    const request = axios.put(`${baseUrl}/${id}`, updatedPerson);
+    return request.then(res => res.data)
+}
+export default { getAll, create, remove, update }
