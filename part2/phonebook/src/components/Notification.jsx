@@ -1,10 +1,11 @@
-const Notification = ({ message }) => {
+const Notification = ({ message, color }) => {
   if (message === null) {
     return null
   }
+  const notificationStyle = { color }
 
   return (
-    <div className="success">
+    <div className="notification" style={notificationStyle}>
       {message}
     </div>
   )

@@ -67,7 +67,8 @@ const App = () => {
   const [newName, setNewName] = useState("");
   const [newNumber, setNewNumber] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
-  const [errorMessage, setErrorMessage] = useState(null);
+  const [notificationMessage, setNotificationMessage] = useState(null);
+  const [notificationColor, setNotificationColor] = useState('green');
 
   const fetchPersons = () => {
     personsService
@@ -99,9 +100,9 @@ const App = () => {
   const addNewPerson = (event) => {
     event.preventDefault();
     const existingPerson = persons.find((person) => person.name === newName);
+
     if (existingPerson) {
       const updatedPerson = { ...existingPerson, number: newNumber };
-      // alert(`${newName} is already added to phonebook`);
       personsService
         .update(existingPerson.id, updatedPerson)
         .then((updatedData) => {
@@ -110,54 +111,75 @@ const App = () => {
               person.id === updatedData.id ? updatedData : person,
             ),
           );
-          setErrorMessage(
+          setNotificationMessage(
             `Successfully updated the phone number for '${updatedData.name}'`,
           );
+          setNotificationColor("green")
           setTimeout(() => {
-            setErrorMessage(null);
+            setNotificationMessage(null);
+          }, 5000);
+        })
+        .catch(() => {
+          setNotificationMessage(
+            `Information of '${existingPerson.name}' has already been removed from server`,
+          );
+          setNotificationColor("red");
+          setPersons(persons.filter((person) => person.id !== existingPerson.id));
+
+          setTimeout(() => {
+            setNotificationMessage(null);
           }, 5000);
         });
-      return;
+    } else {
+      const personObject = {
+        name: newName,
+        number: newNumber,
+      };
+
+      personsService
+        .create(personObject)
+        .then((newPerson) => {
+          setPersons(persons.concat(newPerson));
+          setNewName("");
+          setNewNumber("");
+          setNotificationMessage(`Successfully added '${newPerson.name}'`);
+          setNotificationColor("green")
+          setTimeout(() => {
+            setNotificationMessage(null);
+          }, 5000);
+        });
     }
-
-    const personObject = {
-      name: newName,
-      number: newNumber,
-      // id: String(persons.length + 1),
-    };
-
-    personsService.create(personObject)
-      .then((newPerson) => {
-        setPersons(persons.concat(newPerson));
-        setNewName("");
-        setNewNumber("");
-        setErrorMessage(
-          `Successfully added '${newPerson.name}'`,
-        );
-        setTimeout(() => {
-          setErrorMessage(null);
-        }, 5000);
-      });
   };
 
   const deletePerson = (id, name) => {
     const confirmed = window.confirm(`Delete ${name}?`);
     if (confirmed) {
-      personsService.remove(id).then((deletedPerson) => {
-        setPersons(persons.filter((person) => person.id !== deletedPerson.id));
-        setErrorMessage(
-          `Successfully deleted '${deletedPerson.name}'`,
-        );
-        setTimeout(() => {
-          setErrorMessage(null);
-        }, 5000);
-      });
+      personsService.remove(id)
+        .then((deletedPerson) => {
+          setPersons(persons.filter((person) => person.id !== deletedPerson.id));
+          setNotificationMessage(`Successfully deleted '${deletedPerson.name}'`);
+          setNotificationColor("green")
+          setTimeout(() => {
+            setNotificationMessage(null);
+          }, 5000);
+        })
+        .catch(() => {
+          setNotificationMessage(
+            `Information of '${name}' has already been removed from server`,
+          );
+          setNotificationColor("red");
+          setPersons(persons.filter((person) => person.id !== id));
+
+          setTimeout(() => {
+            setNotificationMessage(null);
+          }, 5000);
+        });
     }
   };
 
   return (
     <div>
-      <Notification message={errorMessage} />
+      <Notification message={notificationMessage} color={notificationColor} />
       <h2>Phonebook</h2>
       <Filter searchTerm={searchTerm} handleSearch={handleSearch}></Filter>
       <h3>add new</h3>
@@ -175,6 +197,5 @@ const App = () => {
       ></Persons>
     </div>
   );
-};
-
+}
 export default App;
