@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import personsService from "./services/persons"
+import personsService from "./services/persons";
 
 const Filter = ({ searchTerm, handleSearch }) => {
   return (
@@ -31,7 +31,7 @@ const PersonForm = ({
   );
 };
 
-const Persons = ({ personsToShow }) => {
+const Persons = ({ personsToShow, deletePerson }) => {
   return (
     <ul>
       {personsToShow.map((person) => (
@@ -39,16 +39,19 @@ const Persons = ({ personsToShow }) => {
           name={person.name}
           number={person.number}
           key={person.id}
+          id={person.id}
+          deletePerson={deletePerson}
         ></NameCard>
       ))}
     </ul>
   );
 };
 
-const NameCard = ({ name, number }) => {
+const NameCard = ({ name, number, id, deletePerson }) => {
   return (
     <li>
       {name} {number}
+      <button onClick={() => deletePerson(id, name)}>delete</button>
     </li>
   );
 };
@@ -65,8 +68,9 @@ const App = () => {
   const [searchTerm, setSearchTerm] = useState("");
 
   const fetchPersons = () => {
-    personsService.getAll()
-      .then(initialPersons => setPersons(initialPersons))
+    personsService
+      .getAll()
+      .then((initialPersons) => setPersons(initialPersons));
   };
 
   useEffect(fetchPersons, []);
@@ -102,12 +106,21 @@ const App = () => {
       // id: String(persons.length + 1),
     };
 
-    personsService.create(personObject)
-      .then((newPerson) => {
-        setPersons(persons.concat(newPerson));
-        setNewName("");
-        setNewNumber("");
-      })
+    personsService.create(personObject).then((newPerson) => {
+      setPersons(persons.concat(newPerson));
+      setNewName("");
+      setNewNumber("");
+    });
+  };
+
+  const deletePerson = (id, name) => {
+    const confirmed = window.confirm(`Delete ${name}?`);
+    if (confirmed) {
+      personsService.remove(id)
+        .then((deletedPerson) => {
+          setPersons(persons.filter(person => person.id !== deletedPerson.id))
+        });
+    }
   };
 
   return (
@@ -123,7 +136,7 @@ const App = () => {
         handleNewNumber={handleNewNumber}
       ></PersonForm>
       <h3>Numbers</h3>
-      <Persons personsToShow={personsToShow}></Persons>
+      <Persons personsToShow={personsToShow} deletePerson={deletePerson}></Persons>
     </div>
   );
 };
