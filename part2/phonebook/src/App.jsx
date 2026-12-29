@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import personsService from "./services/persons";
+import Notification from "./components/Notification";
 
 const Filter = ({ searchTerm, handleSearch }) => {
   return (
@@ -66,6 +67,7 @@ const App = () => {
   const [newName, setNewName] = useState("");
   const [newNumber, setNewNumber] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
+  const [errorMessage, setErrorMessage] = useState(null);
 
   const fetchPersons = () => {
     personsService
@@ -96,16 +98,25 @@ const App = () => {
 
   const addNewPerson = (event) => {
     event.preventDefault();
-    const existingPerson = persons.find(person => person.name === newName)
+    const existingPerson = persons.find((person) => person.name === newName);
     if (existingPerson) {
-      const updatedPerson = { ...existingPerson, number: newNumber }
+      const updatedPerson = { ...existingPerson, number: newNumber };
       // alert(`${newName} is already added to phonebook`);
-      personsService.update(existingPerson.id, updatedPerson)
-        .then(updatedData => {
-          setPersons(persons.map(person =>
-            person.id === updatedData.id ? updatedData : person
-          ))
-        })
+      personsService
+        .update(existingPerson.id, updatedPerson)
+        .then((updatedData) => {
+          setPersons(
+            persons.map((person) =>
+              person.id === updatedData.id ? updatedData : person,
+            ),
+          );
+          setErrorMessage(
+            `Successfully updated the phone number for '${updatedData.name}'`,
+          );
+          setTimeout(() => {
+            setErrorMessage(null);
+          }, 5000);
+        });
       return;
     }
 
@@ -115,25 +126,38 @@ const App = () => {
       // id: String(persons.length + 1),
     };
 
-    personsService.create(personObject).then((newPerson) => {
-      setPersons(persons.concat(newPerson));
-      setNewName("");
-      setNewNumber("");
-    });
+    personsService.create(personObject)
+      .then((newPerson) => {
+        setPersons(persons.concat(newPerson));
+        setNewName("");
+        setNewNumber("");
+        setErrorMessage(
+          `Successfully added '${newPerson.name}'`,
+        );
+        setTimeout(() => {
+          setErrorMessage(null);
+        }, 5000);
+      });
   };
 
   const deletePerson = (id, name) => {
     const confirmed = window.confirm(`Delete ${name}?`);
     if (confirmed) {
-      personsService.remove(id)
-        .then((deletedPerson) => {
-          setPersons(persons.filter(person => person.id !== deletedPerson.id))
-        });
+      personsService.remove(id).then((deletedPerson) => {
+        setPersons(persons.filter((person) => person.id !== deletedPerson.id));
+        setErrorMessage(
+          `Successfully deleted '${deletedPerson.name}'`,
+        );
+        setTimeout(() => {
+          setErrorMessage(null);
+        }, 5000);
+      });
     }
   };
 
   return (
     <div>
+      <Notification message={errorMessage} />
       <h2>Phonebook</h2>
       <Filter searchTerm={searchTerm} handleSearch={handleSearch}></Filter>
       <h3>add new</h3>
@@ -145,7 +169,10 @@ const App = () => {
         handleNewNumber={handleNewNumber}
       ></PersonForm>
       <h3>Numbers</h3>
-      <Persons personsToShow={personsToShow} deletePerson={deletePerson}></Persons>
+      <Persons
+        personsToShow={personsToShow}
+        deletePerson={deletePerson}
+      ></Persons>
     </div>
   );
 };
